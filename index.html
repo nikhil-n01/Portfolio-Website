@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Professional Portfolio — NIKHIL SINGH </title>
+  <meta name="description" content="Professional portfolio template with projects, resume, contact form, and responsive layout." />
+  <style>
+
+    :root{
+      --bg:#0f1724; 
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --maxw:1200px;
+      --gap:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;font-size:18px}
+    body{background:linear-gradient(180deg,var(--bg),#071022);color:#e6eef8;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    .container{max-width:var(--maxw);margin:40px auto;padding:40px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#4bd6ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#051025;font-size:22px}
+    nav{display:flex;gap:18px}
+    nav a{padding:12px 16px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:16px}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+    .cta{background:var(--accent);color:#051025;padding:12px 18px;border-radius:14px;font-weight:600;text-decoration:none}
+
+    .hero{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:center;margin-top:24px}
+    .hero .intro h1{font-size:52px;margin:0 0 10px}
+    .hero .intro p{color:var(--muted);margin:0 0 20px;font-size:18px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:999px;font-size:14px;color:var(--muted)}
+
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:24px;border-radius:18px;border:1px solid rgba(255,255,255,0.04);text-align:center}
+    .avatar{width:150px;height:150px;border-radius:18px;object-fit:cover;margin:0 auto 16px}
+    .profile-card h3{margin:8px 0 4px;font-size:20px}
+    .profile-card p{color:var(--muted);margin:0 0 16px;font-size:16px}
+    .socials{display:flex;gap:10px;justify-content:center}
+    .socials a{padding:10px;border-radius:12px;color:var(--muted);font-size:15px}
+
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:var(--gap);margin-top:32px}
+    .card{background:var(--card);padding:24px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03)}
+
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{display:block;padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.012), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .project h4{margin:0 0 10px;font-size:18px}
+    .project p{color:var(--muted);font-size:15px;margin:0 0 12px}
+    .tags{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{font-size:13px;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill{display:flex;flex-direction:column}
+    .bar{height:12px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#4bd6ff)}
+
+
+    .timeline{display:flex;flex-direction:column;gap:16px}
+    .timeline-item{display:flex;gap:16px}
+    .timeline-item .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);margin-top:8px}
+
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:16px}
+
+
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      nav{display:none}
+      .container{padding:32px}
+      .hero .intro h1{font-size:44px}
+    }
+
+    @media (max-width:768px){
+      .container{padding:24px;margin:20px auto}
+      .hero .intro h1{font-size:36px}
+      .hero .intro p{font-size:16px}
+      .card{padding:20px}
+      .profile-card{padding:20px}
+      .avatar{width:120px;height:120px}
+      .project{padding:14px}
+      .project h4{font-size:16px}
+      .project p{font-size:14px}
+    }
+
+    @media (max-width:480px){
+      .container{padding:16px;margin:16px auto}
+      .hero .intro h1{font-size:28px}
+      .hero .intro p{font-size:14px}
+      .card{padding:16px}
+      .profile-card{padding:16px}
+      .avatar{width:100px;height:100px}
+      .project{padding:12px}
+      .project h4{font-size:14px}
+      .project p{font-size:13px}
+      .badge{font-size:12px;padding:8px 10px}
+      .tag{font-size:12px;padding:6px 8px}
+    }
+  </style>
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">N</div>
+        <div>
+          <div style="font-weight:700">NIKHIL SINGH </div>
+          <div style="font-size:12px;color:var(--muted)">VIDEO EDITOR • Frontend DEVLOPER</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="intro">
+        <h1>Hi — I’m <span style="color:var(--accent)">NIKHIL </span>.</h1>
+        <p>I edit videos and photos. I care about pixel-perfect UI, clean code and strong UX. I’m currently open to freelance and full-time opportunities.</p>
+        <div class="badges">
+          <div class="badge">Available for work</div>
+          <div class="badge">Open to relocation</div>
+          <div class="badge">Remote-friendly</div>
+        </div>
+
+        <div style="margin-top:18px">
+          <a href="#projects" class="cta" style="margin-right:12px;text-decoration:none">See projects</a>
+          <a href="#contact" style="color:var(--muted);text-decoration:none">Download resume</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+
+        <img class="avatar" src="1727771087188.jpg" alt="Your photo">
+        <h3>NIKHIL</h3>
+        <p>Frontend Engineer — HTML/CSS/JAVA • React • Node</p>
+        <div class="socials">
+          <a href="https://github.com/iamsinghnikhil1-art">GitHub</a>
+          <a href="https://www.linkedin.com/in/nikhil-singh-8335a0389">LinkedIn</a>
+          <a href="https://x.com/NIKHILSING35336">Twitter</a>
+        </div>
+      </aside>
+    </section>
+
+    <main class="grid">
+      <section class="card" id="about">
+        <h2>About me</h2>
+        <p style="color:var(--muted)">“I’m a video editor and frontend designer with experience in creating visually appealing content. I edit videos with strong attention to flow, storytelling, and smooth transitions. On the frontend side, I design and develop modern, responsive websites using HTML, CSS, and JavaScript. I enjoy blending creativity with technology to deliver polished digital experiences.”</p>
+
+        <h3 style="margin-top:18px">What I do</h3>
+        <ul style="color:var(--muted)">
+          <li>I edit videos for YouTube, social media, and brands</li>
+          <li>I add transitions, effects, color correction, sound design, and storytelling</li>
+          <li>Frontend engineering (React, TypeScript)</li>
+          <li>I focus on user-friendly layouts, animations, and beautiful visual design.</li>
+          <li>I design modern, clean, and responsive websites..</li>
+        </ul>
+
+        <h3 style="margin-top:18px">Contact</h3>
+        <p style="color:var(--muted)">Email: <a href="nikhilsingh.its2064@gmail.com">nikhilsingh.its2064@gmail.com</a></p>
+      </section>
+
+      <aside class="card">
+        <h3>Quick facts</h3>
+        <p style="color:var(--muted)">
+          Location: Remote • Open to relocation<br> </p>
+           <h3>Experience:</h3> <p> 3+ years of editing <br> 2 years of Frontend devloper  
+           Available: Immediately
+        </p>
+
+        <h3 style="margin-top:14px">Skills</h3>
+        <div class="skills">
+          <div class="skill">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>HTML & CSS</span><span>95%</span></div>
+            <div class="bar" aria-hidden><i style="width:95%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>JavaScript / TypeScript</span><span>90%</span></div>
+            <div class="bar" aria-hidden><i style="width:90%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>React / Next.js</span><span>88%</span></div>
+            <div class="bar" aria-hidden><i style="width:88%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Design Systems</span><span>80%</span></div>
+            <div class="bar" aria-hidden><i style="width:80%"></i></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px">Education</h3>
+        <p style="color:var(--muted);font-size:14px">Diploma in Information and technology<br> <strong> College :</strong> Manmohan memorial polytechnic </p>
+      </aside>
+
+      <section class="card" id="projects" style="grid-column:1/-1">
+        <h2>Selected projects</h2>
+        <p style="color:var(--muted)">Below are a few highlights. .</p>
+
+        <div class="projects" id="project-list">
+          <article class="project">
+            <h4>Youtube Travel Vlog  <small style="color:var(--muted);font-size:13px"> • Premierpro • After effects</small></h4>
+            <p>Cut raw clips into a clean sequenceAdded background music and cinematic color correctionUsed simple transitions and text titles .Exported for YouTube in 1080p</p>
+            <div class="tags"><span class="tag">premierpro</span><span class="tag">After efects</span><span class="tag">Cinematic color greading</span></div>
+            <div style="margin-top:10px"><a href="#" style="font-size:14px;color:var(--accent)"></a></div>
+          </article>
+
+          <article class="project">
+            <h4>Instagram Reels Edit <small style="color:var(--muted);font-size:13px">• Premierpro • After effects </small></h4>
+            <p>Edited short clips into a 20–30 sec reel. Added captions, beat sync, and simple effectsExported in 9:16 vertical format. Optimized for Instagram quality.</p>
+            <div class="tags"><span class="tag">Premierpro</span><span class="tag">After effects </span><span class="tag">Motio graphics</span></div>
+            
+          </article>
+
+          <article class="project">
+            <h4>My Own Portfolio Frontend Design <small style="color:var(--muted);font-size:13px">• HTML/CSS/JAVA </small></h4>
+            <p>Designed a simple portfolio layout. Used HTML, CSS, and basic JS. Added a hero section, skills, and projects. Used smooth scrolling.</p>
+            <div class="tags"><span class="tag">HTML/CSS/JAVA</span> </div>
+            <div style="margin-top:10px">  </div>
+          </article>
+
+          <article class="project">
+            <h4>Business Website (Frontend)<small style="color:var(--muted);font-size:13px">•HTML/CSS/JAVA</small></h4>
+            <p>Created a 3-page website (Home, Menu, Contact). Used HTML, CSS, and basic JavaScript. Designed a clean layout with images and icons</p>
+            <div class="tags"><span class="tag">HTML/CSS/JAVA </span></div>
+            <div style="margin-top:10px"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="experience">
+        <h2>Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="dot" aria-hidden></div>
+            <div>
+              <strong>Freelancer video editor </strong>
+              <div style="color:var(--muted);font-size:13px">2022 — Present</div>
+              <p style="color:var(--muted);margin-top:6px">Edited videos for YouTube, social media, and promotional content. Managed full editing workflow from raw footage to final output.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot" aria-hidden></div>
+            <div>
+              <strong>Freelancer frontend deveoper </strong>
+              <div style="color:var(--muted);font-size:13px">2019 — 2022</div>
+              <p style="color:var(--muted);margin-top:6px">Designed and built responsive websites using HTML, CSS, 
+                JavaScript. Created clean UI layouts with modern visual styling.Implemented animations, hover effects, and smooth interactions..</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="contact" style="grid-column:1/-1">
+        <h2>Contact</h2>
+        <p style="color:var(--muted)">Want to work together or have a question? Send a message — or email me directly at <a href="nikhilsingh.its2064@gmail.com">nikhilsingh.its2064@gmail.com</a>.</p>
+
+        <!-- Simple contact form (works with formbackends or set to mailto) -->
+        <form onsubmit="handleContact(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+          <input required name="name" placeholder="Your name" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <input required name="email" placeholder="Your email" type="email" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <textarea required name="message" placeholder="How can I help?" style="grid-column:1/-1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;min-height:120px"></textarea>
+          <button type="submit" style="grid-column:1/-1;padding:12px;border-radius:10px;border:0;background:var(--accent);color:#041022;font-weight:700">Send message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> contact claimed all rights </div>
+    </footer>
+  </div>
+
+  <script>
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleContact(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+     
+      const subject = encodeURIComponent('Portfolio contact from ' + data.name);
+      const body = encodeURIComponent(data.message + '\n\n' + 'Contact: ' + data.email);
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+    }
+
+    
+    document.querySelectorAll('.project a').forEach(a=>{a.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()})});
+
+   
+    const projects = Array.from(document.querySelectorAll('.project'));
+    // Example: Filter by tag
+    function filterBy(tag){
+      projects.forEach(p=>{
+        if(!tag) { p.style.display='block'; return }
+        p.style.display = p.textContent.toLowerCase().includes(tag.toLowerCase()) ? 'block' : 'none';
+      })
+    }
+
+    // Expose filter for debugging in console: filterBy('react')
+    window.filterBy = filterBy;
+  </script>
+</body>
+</html>
